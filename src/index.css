@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  --ink: #0b0e1a; /* base background — deep night */
+  --ink-2: #141829; /* raised surface */
+  --ink-3: #1c2138; /* pressed / hover surface */
+  --violet: #4a3a7a; /* pre-dawn, 02:00–05:30 blocks */
+  --amber: #e2a33c; /* dawn / Fajr / gym, 05:30–09:00 */
+  --bone: #e8e3d6; /* primary text, daylight blocks 09:00–17:00 */
+  --teal: #2e9c88; /* success, surplus, focus states */
+  --rust: #c0533f; /* breach, debt, missed */
+  --slate: #6b7189; /* secondary text, hairlines */
+
+  --hairline: rgba(232, 227, 214, 0.08);
+  --hairline-strong: rgba(232, 227, 214, 0.16);
+
+  /* Category rules. Communicated by a 2px left rule, never a filled block. */
+  --cat-sleep: var(--violet);
+  --cat-faith: var(--amber);
+  --cat-body: var(--amber);
+  --cat-home: var(--slate);
+  --cat-transit: var(--slate);
+  --cat-teaching: var(--teal);
+  --cat-career: var(--bone);
+  --cat-meeting: var(--slate);
+  --cat-bhaijan: var(--teal);
+  --cat-project: var(--amber);
+  --cat-office: var(--violet);
+
+  /* Timeline scale: 1 minute = this many px. */
+  --min-px: 1.35px;
+
+  --nowbar-h: 84px;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --min-px: 1.05px;
+    --nowbar-h: 104px;
+  }
+}
+
+/* -------------------------------------------------------------------- base */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+/* Lenis drives the window scroller; it must not fight `position: sticky`. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-3) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-3);
+  border-radius: 999px;
+  border: 3px solid var(--ink);
+}
+
+/* -------------------------------------------------------------- components */
+
+@layer components {
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .display {
+    font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  .rule {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .rule-l {
+    border-left: 1px solid var(--hairline);
+  }
+
+  .label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 500;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 4px;
+    border: 1px solid var(--hairline-strong);
+    background: transparent;
+    color: var(--bone);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--ink-3);
+    border-color: rgba(232, 227, 214, 0.28);
+  }
+
+  .btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #37b39c;
+    border-color: #37b39c;
+    color: var(--ink);
+  }
+
+  .btn-danger {
+    color: var(--rust);
+    border-color: rgba(192, 83, 63, 0.4);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: rgba(192, 83, 63, 0.12);
+    border-color: var(--rust);
+  }
+
+  .btn-sm {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .field {
+    height: 32px;
+    padding: 0 8px;
+    background: var(--ink);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 4px;
+    color: var(--bone);
+    font-size: 13px;
+    width: 100%;
+    transition: border-color 120ms ease;
+  }
+
+  .field:focus {
+    border-color: var(--amber);
+    outline: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 4px;
+    border: 1px solid var(--hairline-strong);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  .screen-title {
+    font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    font-size: clamp(28px, 6vw, 44px);
+    line-height: 0.95;
+  }
+}
+
+/* --------------------------------------------------------------- utilities */
+
+@layer utilities {
+  .cat-rule {
+    box-shadow: inset 2px 0 0 0 var(--cat-color, var(--slate));
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .glow-teal {
+    filter: drop-shadow(0 0 6px rgba(46, 156, 136, 0.5));
+  }
+
+  .glow-amber {
+    filter: drop-shadow(0 0 8px rgba(226, 163, 60, 0.45));
+  }
+}
+
+/* ------------------------------------------------------- reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 150ms !important;
+}
